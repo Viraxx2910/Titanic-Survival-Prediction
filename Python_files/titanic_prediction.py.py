@@ -225,25 +225,62 @@ plt.show()
 # ==========================================
 # CORRELATION HEATMAP
 # ==========================================
+# ==========================================
+# CORRELATION HEATMAP
+# ==========================================
 
 # Convert categorical columns
 df_encoded = df.copy()
 
 if 'Sex' in df_encoded.columns:
-    df_encoded['Sex'] = df_encoded['Sex'].map({'male':0, 'female':1})
+    df_encoded['Sex'] = df_encoded['Sex'].map({'male': 0, 'female': 1})
 
 if 'Embarked' in df_encoded.columns:
     df_encoded['Embarked'] = df_encoded['Embarked'].astype('category').cat.codes
 
-plt.figure(figsize=(10,6))
+# Correlation Matrix
+corr_matrix = df_encoded.corr(numeric_only=True)
 
-sns.heatmap(df_encoded.corr(numeric_only=True),
-            annot=True,
-            cmap='coolwarm')
+plt.figure(figsize=(12, 8))
 
-plt.title("Correlation Heatmap")
+sns.heatmap(
+    corr_matrix,
+    annot=True,
+    fmt=".2f",
+    cmap="RdYlBu_r",
+    linewidths=1,
+    linecolor="white",
+    square=True,
+    vmin=-1,
+    vmax=1,
+    center=0,
+    cbar_kws={
+        "label": "Correlation Coefficient",
+        "shrink": 0.85
+    },
+    annot_kws={
+        "size": 10,
+        "weight": "bold"
+    }
+)
 
-plt.savefig(f"{screenshots_path}\\correlation_heatmap.png")
+plt.title(
+    "Titanic Dataset Correlation Heatmap",
+    fontsize=18,
+    fontweight="bold",
+    pad=20
+)
+
+plt.xticks(rotation=45, ha='right', fontsize=10)
+plt.yticks(rotation=0, fontsize=10)
+
+plt.tight_layout()
+
+plt.savefig(
+    f"{screenshots_path}\\correlation_heatmap.png",
+    dpi=300,
+    bbox_inches="tight"
+)
 
 plt.show()
 
@@ -559,3 +596,4 @@ if prediction[0] == 1:
 else:
 
     print("Passenger would NOT SURVIVE")
+
